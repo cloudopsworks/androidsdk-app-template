@@ -142,6 +142,13 @@ Fill in `.cloudopsworks/vars/inputs-ANDROID-ENV.yaml` for each environment:
 
 ## Deployment targets
 
+
+Azure has no hosted device-farm deployment in this Blueprint. Where available,
+the Azure Key Vault block is for build-time secret injection only. Azure App
+Service, Functions, and Kubernetes application deployments do not run mobile
+device tests. DigitalOcean device testing, Functions, and API Gateway policies
+are unsupported. Keep the existing AWS Device Farm or GCP Firebase Test Lab selector.
+
 ### AWS Device Farm
 Use the `aws` block in `inputs-ANDROID-ENV.yaml`.
 
