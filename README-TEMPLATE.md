@@ -9,7 +9,8 @@ project setup, documentation, template upgrades, and version operations:
   documentation also needs refresh, run `tronador docs targets` first.
 - Use `tronador versions` for branch and version workflows. Before starting a
   feature, verify that the active GitVersion configuration declares the intended
-  `# Agents: WayOfWork=...` policy; missing or contradictory metadata is a blocker.
+  `# Agents: WayOfWork=...` policy. Missing or contradictory metadata blocks a
+  release, except for the verified template source described under [Release Workflow](#release-workflow--use-cw-release).
   `tronador versions feature start "<slug>"` starts from `develop` for GitFlow and
   from the configured primary branch for GitHub Flow or trunk-based development.
   Use the matching `publish` and `finish` subcommands, and use
@@ -164,6 +165,9 @@ aws devicefarm list-devices --region us-west-2
 ```
 
 ### GCP Firebase Test Lab
+
+GCP deployments use the GitHub Actions secret `DEPLOY_GCP_CREDENTIALS`.
+
 Use the `gcp` block in `inputs-ANDROID-ENV.yaml`.
 
 Key fields:
@@ -379,6 +383,20 @@ When a merge cannot be resolved automatically (for example, the upstream templat
 
 All releases **must** be performed using the `cw-release` skill from the CloudOps Works skill set. Do **not** create release branches, hotfix branches, version tags, or release PRs manually — the skill owns the full GitFlow-aware release lifecycle for this repository.
 
+**Template source only:** When GitHub confirms the repository is the canonical
+`cloudopsworks/androidsdk-app-template` template and `.cloudopsworks/gitversion.yaml`
+is absent from the checkout, index and primary branch, release the template from
+a feature branch based on `master`, using GitVersion defaults. Do not install a
+preset just to release the template. For a patch, the branch calculation and
+Tronador marker/tag previews must agree on the next patch after the last stable
+release. After the PR merges, operator publication is permitted only if repository
+Actions are disabled, no effective rules require checks, and no CI publisher owns
+the release. If any condition changes, recheck release ownership before tagging.
+
+This exception does not apply to generated applications or forks: select the
+appropriate GitVersion preset there. It does not change their CI or their
+`_VERSION` upgrade marker.
+
 ### When to invoke `cw-release`
 
 Use it whenever you are asked to:
@@ -397,7 +415,7 @@ In Claude Code (CLI, IDE extension, or web):
 
 ### What the skill does
 
-1. Detects the GitVersion flow in use (`gitversion_gitflow.yaml` or `gitversion_githubflow.yaml`).
+1. Verifies the active GitVersion flow, or the canonical template-source exception above.
 2. Reads the repo-local release policy from `.cloudopsworks/cloudopsworks-ci.yaml`.
 3. Drives the shared `tronador` CLI / `gh` release path end-to-end.
 4. Creates the correct branch, PR, tag, and GitHub Release in the right sequence.
