@@ -142,6 +142,12 @@ Fill in `.cloudopsworks/vars/inputs-ANDROID-ENV.yaml` for each environment:
 
 ## Deployment targets
 
+**Azure and DigitalOcean are not supported for mobile device testing.** CloudOps
+Works runs device tests on AWS Device Farm or GCP Firebase Test Lab. This does
+not affect local tests, signing, or binary publication. Keep `disable_deploy: true`
+in environments that only build the binary. Azure and DigitalOcean mobile previews are also
+unsupported; keep `preview.enabled: false` for those clouds.
+
 ### AWS Device Farm
 Use the `aws` block in `inputs-ANDROID-ENV.yaml`.
 
