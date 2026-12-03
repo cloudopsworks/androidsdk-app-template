@@ -73,6 +73,7 @@ android:
 #  - "assets/test-fixtures/**"
 #
 ## CD pipeline configuration uncomment and configure accordingly to enable
+# For device testing use AWS Device Farm or GCP Firebase Test Lab; Azure and DigitalOcean are unsupported.
 # Target Cloud
 cloud: aws | azure | gcp
 # Cloud deployment type depends on the target cloud
