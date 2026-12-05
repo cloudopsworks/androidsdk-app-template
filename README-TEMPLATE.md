@@ -1,3 +1,14 @@
+<!--
+##
+# (c) 2021-2026
+#     Cloud Ops Works LLC - https://cloudops.works/
+#     Find us on:
+#       GitHub: https://github.com/cloudopsworks
+#       WebSite: https://cloudops.works
+#     Distributed Under Apache v2.0 License
+#
+-->
+
 # Android SDK App Template
 
 ## Agent command policy
@@ -166,7 +177,12 @@ aws devicefarm list-devices --region us-west-2
 
 ### GCP Firebase Test Lab
 
-GCP deployments use the GitHub Actions secret `DEPLOY_GCP_CREDENTIALS`.
+Configure `DEPLOY_GCP_CREDENTIALS` as the GitHub Actions secret for the main
+deployment and manual environment destroy and unlock workflows. Pull request
+preview creation and teardown read `PREVIEW_GCP_CREDENTIALS` instead. Both
+paths pass the selected secret to Blueprint as `gcp_credentials`; the action
+input and the `GOOGLE_CREDENTIALS` runtime environment variable are not GitHub
+secret names.
 
 Use the `gcp` block in `inputs-ANDROID-ENV.yaml`.
 
